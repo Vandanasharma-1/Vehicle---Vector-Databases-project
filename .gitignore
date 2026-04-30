@@ -1,0 +1,33 @@
+# Virtual environment (the whole vehicle_FAISS env folder)
+etc/
+Include/
+Lib/
+Scripts/
+share/
+pyvenv.cfg
+
+# Auto-generated artifacts (rebuild with vehicle_search.py)
+artifacts/
+
+# Dataset (large file)
+used_cars_dataset_v2.csv
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+*.ipynb
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Streamlit cache
+.streamlit/
