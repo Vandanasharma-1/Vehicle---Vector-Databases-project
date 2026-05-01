@@ -283,11 +283,11 @@ Mahindra      ███                     744
 
 This project teaches you:
 
-- ✅ **What a vector database is** and why it's different from SQL
-- ✅ **How FAISS works** — indexing, search, distance metrics
-- ✅ **Text embeddings** — turning words into numbers (TF-IDF)
-- ✅ **Cosine similarity** — measuring how "close" two vectors are
-- ✅ **Building a real search pipeline** from raw CSV → web app
+- **What a vector database is** and why it's different from SQL
+- **How FAISS works** — indexing, search, distance metrics
+- **Text embeddings** — turning words into numbers (TF-IDF)
+- **Cosine similarity** — measuring how "close" two vectors are
+- **Building a real search pipeline** from raw CSV → web app
 
 >  For a complete explanation of every concept, read `LEARN_VECTOR_DATABASE.txt` included in this project.
 

@@ -14,7 +14,7 @@ def load_all():
     
     with open("artifacts/vectorizer.pkl", "rb") as f:
         vectorizer = pickle.load(f)
-    
+      
     df = pd.read_csv("artifacts/vehicles_meta.csv")
     
     return index, vectorizer, df

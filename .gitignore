@@ -9,8 +9,6 @@ pyvenv.cfg
 # Auto-generated artifacts (rebuild with vehicle_search.py)
 artifacts/
 
-# Dataset (large file)
-used_cars_dataset_v2.csv
 
 # Jupyter notebook checkpoints
 .ipynb_checkpoints/

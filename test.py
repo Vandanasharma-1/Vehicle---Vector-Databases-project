@@ -65,7 +65,7 @@ def vectorize(df: pd.DataFrame, max_features: int = 300):
     raw_matrix = vectorizer.fit_transform(df['description'])          # sparse → dense
     embeddings = normalize(raw_matrix.toarray()).astype('float32')    # L2 normalize
     print(f"Created embeddings of shape: {embeddings.shape}  "
-          f"({embeddings.shape[0]} cars × {embeddings.shape[1]} dimensions)")
+          f"({embeddings.shape[0]} cars x {embeddings.shape[1]} dimensions)")
     return vectorizer, embeddings
 
 
@@ -83,7 +83,7 @@ def build_faiss_index(embeddings: np.ndarray) -> faiss.Index:
     dim = embeddings.shape[1]                   # number of dimensions
     index = faiss.IndexFlatIP(dim)              # create the index
     index.add(embeddings)                       # add all vectors at once
-    print(f"[✓] FAISS index built — {index.ntotal} vectors indexed")
+    print(f"FAISS index built — {index.ntotal} vectors indexed")
     return index
 
 
@@ -99,7 +99,7 @@ def save_artifacts(index, vectorizer, df, embeddings, output_dir: str = "."):
         pickle.dump(vectorizer, f)
     df.to_csv(os.path.join(output_dir, "vehicles_meta.csv"), index=False)
     np.save(os.path.join(output_dir, "embeddings.npy"), embeddings)
-    print(f"[✓] Artifacts saved to '{output_dir}/'")
+    print(f"Artifacts saved to '{output_dir}/'")
 
 # STEP 6 — LOAD ARTIFACTS (for reuse without re-training)
 
@@ -110,7 +110,7 @@ def load_artifacts(artifact_dir: str):
     with open(os.path.join(artifact_dir, "vectorizer.pkl"), "rb") as f:
         vectorizer = pickle.load(f)
     df         = pd.read_csv(os.path.join(artifact_dir, "vehicles_meta.csv"))
-    print(f"[✓] Loaded artifacts — {index.ntotal} vectors in index")
+    print(f"Loaded artifacts — {index.ntotal} vectors in index")
     return index, vectorizer, df
 
 
